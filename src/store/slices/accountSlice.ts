@@ -1,6 +1,5 @@
 
 import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
-import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
 import {
   AccountStatus,
   WalletBalance,
@@ -13,27 +12,6 @@ import {
 import { horizonFetch } from "@/utils/horizonFetch";
 import apiService from "@/services/api";
 
-
-export interface TransactionFilters {
-  type: string;        // e.g., 'payment', 'swap', 'deposit'
-  asset: string;       // e.g., 'XLM', 'USDC'
-  direction: string;   // 'sent' | 'received' | 'all'
-  status: string;      // 'success' | 'pending' | 'failed' | 'all'
-  startDate: string;   // ISO string or YYYY-MM-DD
-  endDate: string;     // ISO string or YYYY-MM-DD
-}
-
-type NetworkHealthStatus = "healthy" | "degraded" | "down" | "unknown";
-type AccountSyncState = "synced" | "syncing" | "desynced";
-
-const initialFilters: TransactionFilters = {
-  type: 'all',
-  asset: 'all',
-  direction: 'all',
-  status: 'all',
-  startDate: '',
-  endDate: '',
-};
 
 import {
   mergeNewestTransactionHistory,
@@ -932,9 +910,6 @@ const accountSlice = createSlice({
   },
 });
 
-
-export const { clearError, updateAccountStatus, updateBalance, clearAccount, setTransactionFilter, clearTransactionFilters } =
-  accountSlice.actions;
 
 export const {
   clearError,
